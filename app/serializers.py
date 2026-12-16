@@ -12,6 +12,7 @@ def user_to_dict(user) -> dict:
         "display_name": user.display_name,
         "role": user.role,
         "role_label": user.role_label,
+        "is_manager": user.is_manager,
     }
 
 
