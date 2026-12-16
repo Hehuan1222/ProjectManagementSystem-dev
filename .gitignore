@@ -1,0 +1,24 @@
+# 依赖与虚拟环境
+.venv/
+venv/
+__pycache__/
+*.pyc
+node_modules/
+
+# 前端构建产物
+frontend/dist/
+frontend/.vite/
+
+# 数据库与本地配置
+*.db
+.env
+
+# IDE
+.idea/
+.vscode/
+*.iml
+
+# 系统
+.DS_Store
+Thumbs.db
+~$*
