@@ -85,6 +85,9 @@ def list_tasks(project_id: int):
             query = query.filter(Task.assignee_id == int(assignee))
         except (TypeError, ValueError):
             return jsonify(error="负责人参数不合法"), 400
+    priority = request.args.get("priority")
+    if priority in PRIORITY_ORDER:
+        query = query.filter(Task.priority == priority)
     tasks = task_service.sort_tasks(query.all())
     return jsonify(items=[task_to_dict(t) for t in tasks], total=len(tasks))
 
