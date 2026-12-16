@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="760" viewBox="0 0 1400 760">
+<title>状态图</title>
+<rect width="1400" height="760" fill="#ffffff"/>
+<text x="700.0" y="40" font-family="'Microsoft YaHei','Segoe UI',SimHei,sans-serif" font-size="22" text-anchor="middle" font-weight="700" font-style="normal" fill="#1f2933">项目管理系统 · 任务状态图（待办 → 进行中 → 已完成，可退回/重新打开，完成后可删除）</text>
+<text x="700.0" y="746" font-family="'Microsoft YaHei','Segoe UI',SimHei,sans-serif" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#6b7785">贺欢 2024214353 · 生成脚本 docs/uml/generate_diagrams.py</text>
+<rect x="300.0" y="188.0" width="200" height="64" rx="16" fill="#f5f7fb" stroke="#44526b" stroke-width="1.6"/>
+<text x="400" y="226" font-family="'Microsoft YaHei','Segoe UI',SimHei,sans-serif" font-size="16" text-anchor="middle" font-weight="600" font-style="normal" fill="#1f2933">待办 todo</text>
+<rect x="660.0" y="188.0" width="200" height="64" rx="16" fill="#f5f7fb" stroke="#44526b" stroke-width="1.6"/>
+<text x="760" y="226" font-family="'Microsoft YaHei','Segoe UI',SimHei,sans-serif" font-size="16" text-anchor="middle" font-weight="600" font-style="normal" fill="#1f2933">进行中 doing</text>
+<rect x="1020.0" y="188.0" width="200" height="64" rx="16" fill="#f5f7fb" stroke="#44526b" stroke-width="1.6"/>
+<text x="1120" y="226" font-family="'Microsoft YaHei','Segoe UI',SimHei,sans-serif" font-size="16" text-anchor="middle" font-weight="600" font-style="normal" fill="#1f2933">已完成 done</text>
+<rect x="1020.0" y="488.0" width="200" height="64" rx="16" fill="#f5f7fb" stroke="#44526b" stroke-width="1.6"/>
+<text x="1120" y="526" font-family="'Microsoft YaHei','Segoe UI',SimHei,sans-serif" font-size="16" text-anchor="middle" font-weight="600" font-style="normal" fill="#1f2933">已删除（终态）</text>
+<circle cx="230" cy="220" r="11" fill="#1f2933"/>
+<line x1="245" y1="220" x2="296" y2="220" stroke="#44526b" stroke-width="1.5"/>
+<polygon points="296,220 285.8,224.1 285.8,215.9" fill="#44526b"/>
+<text x="270" y="200" font-family="'Microsoft YaHei','Segoe UI',SimHei,sans-serif" font-size="13" text-anchor="middle" font-weight="normal" font-style="normal" fill="#6b7785">创建任务</text>
+<line x1="504" y1="220" x2="656" y2="220" stroke="#44526b" stroke-width="1.5"/>
+<polygon points="656,220 645.8,224.1 645.8,215.9" fill="#44526b"/>
+<text x="580" y="204" font-family="'Microsoft YaHei','Segoe UI',SimHei,sans-serif" font-size="13" text-anchor="middle" font-weight="normal" font-style="normal" fill="#1f2933">开始处理</text>
+<path d="M 654 242 C 610 300, 550 300, 506 242" fill="none" stroke="#44526b" stroke-width="1.5"/>
+<polygon points="506,242 518,247 512,256" fill="#44526b"/>
+<text x="580" y="306" font-family="'Microsoft YaHei','Segoe UI',SimHei,sans-serif" font-size="13" text-anchor="middle" font-weight="normal" font-style="normal" fill="#1f2933">退回待办</text>
+<line x1="864" y1="220" x2="1016" y2="220" stroke="#44526b" stroke-width="1.5"/>
+<polygon points="1016,220 1005.8,224.1 1005.8,215.9" fill="#44526b"/>
+<text x="940" y="204" font-family="'Microsoft YaHei','Segoe UI',SimHei,sans-serif" font-size="13" text-anchor="middle" font-weight="normal" font-style="normal" fill="#1f2933">标记完成</text>
+<path d="M 1014 242 C 970 300, 910 300, 866 242" fill="none" stroke="#44526b" stroke-width="1.5"/>
+<polygon points="866,242 878,247 872,256" fill="#44526b"/>
+<text x="940" y="306" font-family="'Microsoft YaHei','Segoe UI',SimHei,sans-serif" font-size="13" text-anchor="middle" font-weight="normal" font-style="normal" fill="#1f2933">重新打开</text>
+<line x1="1120" y1="254" x2="1120" y2="486" stroke="#44526b" stroke-width="1.5"/>
+<polygon points="1120,486 1115.9,475.8 1124.1,475.8" fill="#44526b"/>
+<text x="1134" y="360" font-family="'Microsoft YaHei','Segoe UI',SimHei,sans-serif" font-size="13" text-anchor="start" font-weight="normal" font-style="normal" fill="#1f2933">删除任务（仅项目经理）</text>
+<circle cx="1120" cy="640" r="14" fill="#ffffff" stroke="#44526b" stroke-width="1.8"/>
+<circle cx="1120" cy="640" r="8" fill="#1f2933"/>
+<line x1="1120" y1="554" x2="1120" y2="622" stroke="#44526b" stroke-width="1.5"/>
+<polygon points="1120,622 1115.9,611.8 1124.1,611.8" fill="#44526b"/>
+<text x="70" y="430" font-family="'Microsoft YaHei','Segoe UI',SimHei,sans-serif" font-size="13" text-anchor="start" font-weight="normal" font-style="normal" fill="#6b7785">说明：状态常量定义在 app/models.py（STATUS_TODO / STATUS_DOING / STATUS_DONE），</text>
+<text x="70" y="454" font-family="'Microsoft YaHei','Segoe UI',SimHei,sans-serif" font-size="13" text-anchor="start" font-weight="normal" font-style="normal" fill="#6b7785">合法迁移表在 app/services/task_service.py 的 ALLOWED_TRANSITIONS，</text>
+<text x="70" y="478" font-family="'Microsoft YaHei','Segoe UI',SimHei,sans-serif" font-size="13" text-anchor="start" font-weight="normal" font-style="normal" fill="#6b7785">删除只允许「已完成」且需项目经理权限（api/tasks.py delete_task）。</text>
+</svg>
