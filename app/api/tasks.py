@@ -81,7 +81,10 @@ def list_tasks(project_id: int):
         query = query.filter(Task.status == status)
     assignee = request.args.get("assignee_id")
     if assignee:
-        query = query.filter(Task.assignee_id == int(assignee))
+        try:
+            query = query.filter(Task.assignee_id == int(assignee))
+        except (TypeError, ValueError):
+            return jsonify(error="负责人参数不合法"), 400
     priority = request.args.get("priority")
     if priority in PRIORITY_ORDER:
         query = query.filter(Task.priority == priority)
