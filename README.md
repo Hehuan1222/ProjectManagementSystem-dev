@@ -4,6 +4,8 @@
 > 作者：贺欢　学号：2024214353　重庆邮电大学 软件工程
 > 技术架构：**前后端分离**，前端 React 18（Vite 构建）+ 后端 Flask REST API + SQLite 持久化
 
+![项目列表](docs/screenshots/02_项目列表.png)
+
 ## 一、系统简介
 
 一个轻量的团队项目管理工具，覆盖「项目 → 任务 → 状态流转 → 统计」的完整闭环，共 5 个核心功能：
@@ -130,9 +132,14 @@ python -m unittest discover -s tests -v     # 10 个接口用例
 
 | 图 | 文件 | 要点 |
 | --- | --- | --- |
-| 用例图 | `docs/uml/images/01_用例图.png` | 3 参与者、10 用例、3 处 «include»、1 处 «extend» |
-| 类图 | `docs/uml/images/02_类图.png` | User / Project / Task 三类及关联、组合 |
-| 状态图 | `docs/uml/images/03_状态图.png` | 任务 3 状态 + 迁移事件 |
+| 用例图 | `docs/uml/images/01_用例图.png` | 3 参与者、12 用例、4 处 «include»、1 处 «extend» |
+| 类图 | `docs/uml/images/02_类图.png` | 6 个类：User / Project / Task + TaskService + 两个枚举 |
+| 状态图 | `docs/uml/images/03_状态图.png` | 任务 4 状态（待办/进行中/已完成/已删除）+ 迁移事件 |
+
+| 页面 | 截图 |
+| --- | --- |
+| 项目列表 | `docs/screenshots/02_项目列表.png` |
+| 看板视图 | `docs/screenshots/05_看板视图.png` |
 
 ## 十、Git 分支与协作流程
 
