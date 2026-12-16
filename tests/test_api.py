@@ -168,6 +168,21 @@ class ApiTestCase(unittest.TestCase):
         self.assertEqual(stats["done"], 1)
         self.assertEqual(stats["completion_rate"], 50)
 
+    def test_filter_tasks_by_priority(self):
+        self.login("hehuan", "hehuan123")
+        project_id = self.create_project()
+        self.create_task(project_id, "低优先级任务", priority="low")
+        self.create_task(project_id, "高优先级任务", priority="high")
+
+        response = self.client.get(f"/api/projects/{project_id}/tasks?priority=high")
+        data = response.get_json()
+        self.assertEqual(data["total"], 1)
+        self.assertEqual(data["items"][0]["title"], "高优先级任务")
+
+        # 非法优先级忽略筛选，返回全部
+        all_tasks = self.client.get(f"/api/projects/{project_id}/tasks?priority=urgent").get_json()
+        self.assertEqual(all_tasks["total"], 2)
+
 
 if __name__ == "__main__":
     unittest.main()

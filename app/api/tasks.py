@@ -82,6 +82,9 @@ def list_tasks(project_id: int):
     assignee = request.args.get("assignee_id")
     if assignee:
         query = query.filter(Task.assignee_id == int(assignee))
+    priority = request.args.get("priority")
+    if priority in PRIORITY_ORDER:
+        query = query.filter(Task.priority == priority)
     tasks = task_service.sort_tasks(query.all())
     return jsonify(items=[task_to_dict(t) for t in tasks], total=len(tasks))
 
